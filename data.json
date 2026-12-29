@@ -2,7 +2,7 @@
   "slate_info": {
     "league": "NFL_NCAA",
     "week": 17,
-    "last_updated": "2026-12-29T17:46:09Z",
+    "last_updated": "2026-12-29T18:53:06Z",
     "telemetry_version": "v254.1_immutable_6pack_lock_smash_vault_guard_nfl2535_ncaa121",
     "odds_api_key_slot": "THESCORE_FREE_MODE",
     "odds_api_credits_remaining": "0 (Free)",
@@ -49,7 +49,7 @@
       "Kentucky Wildcats",
       "Wisconsin Badgers"
     ],
-    "last_weather_verified": "2026-12-29T17:46:09Z"
+    "last_weather_verified": "2026-12-29T18:53:06Z"
   },
   "weekly_6pack_lock": {
     "week_key": "2026_W17",
@@ -11281,7 +11281,7 @@
         "ml_home_prob": 0.8046,
         "ml_away_prob": 0.1954,
         "lg_tot": 52.16,
-        "smooth_wind_drag": -0.55,
+        "smooth_wind_drag": -0.53,
         "heavy_storm": false,
         "wx_tag": "51F/10mph",
         "elev_1q_signal": "",
@@ -11366,11 +11366,11 @@
       "hfa_base": 0.0,
       "environmental_payload": {
         "temperature_f": 51.0,
-        "wind_mph": 9.9,
+        "wind_mph": 9.8,
         "wind_gusts_mph": 12.5,
-        "eff_wind_mph": 10.4,
+        "eff_wind_mph": 10.3,
         "shelter_mult": 1.0,
-        "pressure_hpa": 996.18,
+        "pressure_hpa": 995.24,
         "precipitation": 0.0,
         "rain": 0.0,
         "snowfall": 0.0,
@@ -11379,20 +11379,20 @@
         "is_dome": false,
         "heavy_storm": false,
         "elevation_m": 185,
-        "smooth_wind_drag": -0.55,
+        "smooth_wind_drag": -0.53,
         "weather_source": "NWS+OpenMeteo (80/20)",
         "heavy_storm_diamond_eligible": false,
         "weather_crosscheck": {
           "primary": "NWS+OpenMeteo",
           "nws_weight_pct": 80,
           "nws_temp_f": 51.6,
-          "om_temp_f": 48.4,
+          "om_temp_f": 48.6,
           "nws_wind_mph": 10.0,
-          "om_wind_mph": 9.7,
+          "om_wind_mph": 9.2,
           "nws_pop_pct": 0,
           "nws_short": "Sunny",
-          "temp_diff_f": 3.2,
-          "wind_diff_mph": 0.3,
+          "temp_diff_f": 3.0,
+          "wind_diff_mph": 0.8,
           "metar_status": "OUTSIDE_3H_WINDOW"
         },
         "neutral_site": true
@@ -11425,7 +11425,7 @@
           "adj_def_ppg": 26.54,
           "pace_pg": 67.6,
           "epa_scaled_62": true,
-          "weather_total_drag": -0.55,
+          "weather_total_drag": -0.53,
           "v250_fair_home_spread": -13.48,
           "v250_fair_total": 45.9,
           "rating_100": 53.3,
@@ -11713,7 +11713,7 @@
             },
             {
               "tag": "Chilly & breezy outside",
-              "text": "At 51\u00b0F with 10 mph wind, the heavier air slows down deep throws and trims kicking range (about 0.6 points of weather drag).",
+              "text": "At 51\u00b0F with 10 mph wind, the heavier air slows down deep throws and trims kicking range (about 0.5 points of weather drag).",
               "tone": "cyan"
             },
             {
@@ -66764,11 +66764,11 @@
           },
           "environmental_payload": {
             "temperature_f": 51.0,
-            "wind_mph": 9.9,
+            "wind_mph": 9.8,
             "wind_gusts_mph": 12.5,
-            "eff_wind_mph": 10.4,
+            "eff_wind_mph": 10.3,
             "shelter_mult": 1.0,
-            "pressure_hpa": 996.18,
+            "pressure_hpa": 995.24,
             "precipitation": 0.0,
             "rain": 0.0,
             "snowfall": 0.0,
@@ -66777,20 +66777,20 @@
             "is_dome": false,
             "heavy_storm": false,
             "elevation_m": 185,
-            "smooth_wind_drag": -0.55,
+            "smooth_wind_drag": -0.53,
             "weather_source": "NWS+OpenMeteo (80/20)",
             "heavy_storm_diamond_eligible": false,
             "weather_crosscheck": {
               "primary": "NWS+OpenMeteo",
               "nws_weight_pct": 80,
               "nws_temp_f": 51.6,
-              "om_temp_f": 48.4,
+              "om_temp_f": 48.6,
               "nws_wind_mph": 10.0,
-              "om_wind_mph": 9.7,
+              "om_wind_mph": 9.2,
               "nws_pop_pct": 0,
               "nws_short": "Sunny",
-              "temp_diff_f": 3.2,
-              "wind_diff_mph": 0.3,
+              "temp_diff_f": 3.0,
+              "wind_diff_mph": 0.8,
               "metar_status": "OUTSIDE_3H_WINDOW"
             },
             "neutral_site": true
