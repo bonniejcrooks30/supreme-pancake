@@ -443,8 +443,8 @@ button,
 .button {
   font-size: inherit;
   font-family: inherit;
-  padding: 0.2em;
-  margin-bottom: 0.2rem;
+  padding: 0.1em;
+  margin-bottom: 0.1rem;
   border-radius: var(--standard-border-radius);
   box-shadow: none;
   max-width: 100%;
