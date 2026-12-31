@@ -78,7 +78,7 @@ body {
   margin: 0;
 }
     body > * {
-        grid-column: none;  
+        grid-column: 1fr;  
     }
 
 /* Make the header bg full width, but the content inline with body */
