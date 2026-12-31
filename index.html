@@ -2031,686 +2031,767 @@
 </head>
 <body>
 
-  <!-- SLIM SINGLE-ROW TOPBAR -->
-  <header class="topbar">
+    <!-- SLIM SINGLE-ROW TOPBAR DESCRIPTION-->
+    header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-cluster">
-        <div class="brand" onclick="window.setAppView('picks')">
-          <span class="brand-mark">D</span>
-          <span>DixPix</span>
-        </div>
-        <div class="sport-seg" role="group" aria-label="Active Sport">
-          <button type="button" class="sport-btn active-fb" id="btn-sport-nfl" onclick="window.setActiveSport('nfl')" title="NFL Football"><span class="sport-txt">NFL</span><span class="sport-short">NFL</span></button>
-          <button type="button" class="sport-btn" id="btn-sport-ncaaf" onclick="window.setActiveSport('ncaaf')" title="NCAA College Football (FBS &amp; Bowls)"><span class="sport-txt">NCAAF</span><span class="sport-short">CFB</span></button>
-          <button type="button" class="sport-btn" id="btn-sport-ncaab" onclick="window.setActiveSport('ncaab')" title="Men's College Basketball (NCAAB)"><span class="sport-txt">Men's CBB</span><span class="sport-short">CBB</span></button>
-        </div>
-      </div>
-
-      <nav class="nav-pills" id="desktop-nav">
-        <button type="button" class="nav-btn active" data-view="picks" onclick="window.setAppView('picks')">Picks</button>
-        <button type="button" class="nav-btn" id="nav-fivepack-btn" data-view="fivepack" onclick="window.setAppView('fivepack')">6-Pack &amp; Porky's</button>
-        <button type="button" class="nav-btn" id="nav-weather-btn" data-view="weather" onclick="window.setAppView('weather')">Weather Lab</button>
-        <button type="button" class="nav-btn" data-view="ledger" onclick="window.setAppView('ledger')">Ledger</button>
-        <button type="button" class="nav-btn" data-view="modules" onclick="window.setAppView('modules')">13 Modules</button>
-        <button type="button" class="nav-btn" data-view="faq" onclick="window.setAppView('faq')">FAGquestions</button>
-      </nav>
-
-      <div class="top-right">
-        <div class="mode-seg" role="group" aria-label="Engine Tier">
-          <button type="button" class="mode-btn active-tip" id="btn-mode-tip" onclick="window.setEngineMode('tip')">Tip</button>
-          <button type="button" class="mode-btn" id="btn-mode-bd" onclick="window.setEngineMode('balls_deep')">Balls Deep</button>
-          <button type="button" class="mode-btn" id="btn-mode-dv" onclick="window.setEngineMode('davinci')">DaVinci</button>
+        <div class="brand-cluster">
+            <div class="brand" onclick="window.setAppView('picks')">
+                <span class="brand-mark">D</span>
+                <span>DixPix</span>
+            </div>
+            <div class="sport-seg" role="group" aria-label="Active Sport">
+                <button type="button" class="sport-btn active-fb" id="btn-sport-nfl" onclick="window.setActiveSport('nfl')" title="NFL Football"><span class="sport-txt">NFL</span><span class="sport-short">NFL</span></button>
+                <button type="button" class="sport-btn" id="btn-sport-ncaaf" onclick="window.setActiveSport('ncaaf')" title="NCAA College Football (FBS &amp; Bowls)"><span class="sport-txt">NCAAF</span><span class="sport-short">CFB</span></button>
+                <button type="button" class="sport-btn" id="btn-sport-ncaab" onclick="window.setActiveSport('ncaab')" title="Men's College Basketball (NCAAB)"><span class="sport-txt">Men's CBB</span><span class="sport-short">CBB</span></button>
+            </div>
         </div>
 
-        <button type="button" class="mob-faq-btn" data-view="faq" title="FAGquestions" onclick="window.setAppView('faq')">?</button>
+        <nav class="nav-pills" id="desktop-nav">
+            <button type="button" class="nav-btn active" data-view="picks" onclick="window.setAppView('picks')">Picks</button>
+            <button type="button" class="nav-btn" id="nav-fivepack-btn" data-view="fivepack" onclick="window.setAppView('fivepack')">6-Pack &amp; Porky's</button>
+            <button type="button" class="nav-btn" id="nav-weather-btn" data-view="weather" onclick="window.setAppView('weather')">Weather Lab</button>
+            <button type="button" class="nav-btn" data-view="ledger" onclick="window.setAppView('ledger')">Ledger</button>
+            <button type="button" class="nav-btn" data-view="modules" onclick="window.setAppView('modules')">13 Modules</button>
+            <button type="button" class="nav-btn" data-view="faq" onclick="window.setAppView('faq')">FAGquestions</button>
+        </nav>
 
-        <button type="button" class="slip-trigger" id="slip-trigger-btn" onclick="window.toggleSlipDrawer(true)">
-          <span class="slip-txt">Slip</span>
-          <span class="slip-count" id="slip-count-badge">0</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Slim DaVinci Game-Script Status Bar (opens only in DaVinci mode) -->
-    <div class="davinci-bar" id="davinci-bar">
-      <div class="davinci-bar-inner">
-        <span class="mono" id="davinci-bar-msg" style="font-size:11px; font-weight:800; color:var(--gold);">
-          DAVINCI GAME-SCRIPT SIMULATOR ACTIVE — Select any matchup to bend Margin (&plusmn;30 pts) &amp; Total (&plusmn;20 pts) in the Research Inspector
-        </span>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="badge b-gold" id="davinci-custom-count">0 Custom Scripts</span>
-          <button type="button" class="chip" style="padding:3px 9px; font-size:11px;" onclick="window.resetAllDaVinciScripts()">Reset All</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Live Odds Refresh & Automated Scraper Schedule Strip -->
-    <div class="schedule-bar" id="scraper-schedule-bar">
-      <div class="schedule-bar-inner">
-        <div class="sched-left">
-          <span class="sched-dot" aria-hidden="true"></span>
-          <span class="sched-label">ODDS REFRESH</span>
-          <span class="sched-summary" id="sched-inline-summary">Football: Hourly Live Odds (:32, 8:32a–11:32p + 3:32a) | Consensus Locks (:02) &amp; 30m METAR Weather ET</span>
-        </div>
-        <div class="sched-right">
-          <span class="sched-pill">Last Sync: <strong id="sched-last-sync">Syncing...</strong></span>
-          <span class="sched-pill">Next Run: <strong id="sched-next-run">Calculating...</strong></span>
-          <button type="button" class="chip" id="sched-toggle-btn" style="padding:2px 9px; font-size:10.5px;" onclick="window.toggleScraperSchedule()">Full Schedule</button>
-        </div>
-      </div>
-
-      <div class="sched-panel" id="scraper-schedule-panel">
-        <div class="sched-panel-inner">
-          <div class="sched-grid">
-            <div class="sched-card active-sport-card" id="sched-card-football">
-              <div class="sched-card-head">
-                <span>FOOTBALL SCRAPER (NFL &amp; NCAA · SEP–FEB)</span>
-                <span class="badge b-cyan" id="sched-fb-updated">data.json</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Hourly (:32 · 8:32 AM–11:32 PM + 3:32 AM ET)</span>
-                <span class="sched-desc">Live spreads, totals, moneylines, weather &amp; grading</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Mon–Fri: 11:02 AM &amp; 7:02 PM ET (+Thu 9:02 AM)</span>
-                <span class="sched-desc">Multi-book consensus locks + Thu Weekly 6-Pack freeze</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Sat: 11:02 AM, 2:02 PM, 5:02 PM, 8:02 PM ET</span>
-                <span class="sched-desc">Full NCAA Saturday kickoff locks &amp; live grading</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Sun: 8:02 AM, 12:02 PM, 3:02 PM, 7:02 PM ET</span>
-                <span class="sched-desc">Morning board + post-inactives 1p, 4:25p &amp; SNF locks</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Every 30 Min (:11 &amp; :41 · 11 AM–11 PM ET)</span>
-                <span class="sched-desc">NOAA METAR/SPECI &amp; NWS Alerts pre-kickoff weather check</span>
-              </div>
+        <div class="top-right">
+            <div class="mode-seg" role="group" aria-label="Engine Tier">
+                <button type="button" class="mode-btn active-tip" id="btn-mode-tip" onclick="window.setEngineMode('tip')">Tip</button>
+                <button type="button" class="mode-btn" id="btn-mode-bd" onclick="window.setEngineMode('balls_deep')">Balls Deep</button>
+                <button type="button" class="mode-btn" id="btn-mode-dv" onclick="window.setEngineMode('davinci')">DaVinci</button>
             </div>
 
-            <div class="sched-card" id="sched-card-ncaab">
-              <div class="sched-card-head">
-                <span>MEN'S CBB SCRAPER (NCAAB · NOV–APR)</span>
-                <span class="badge b-cbb" id="sched-cbb-updated">hoops_data.json</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Hourly (:15 · 9:15 AM–11:15 PM + 1:15 AM ET)</span>
-                <span class="sched-desc">Live spreads, totals, moneylines &amp; overnight grading</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Daily 8:45 AM &amp; 11:45 AM ET</span>
-                <span class="sched-desc">Morning board &amp; early / MTE midday tip-off locks</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Daily 5:45 PM &amp; 8:45 PM ET</span>
-                <span class="sched-desc">Primetime East/Central &amp; West Coast late tip-off locks</span>
-              </div>
-              <div class="sched-row">
-                <span class="sched-time">Every 15s Live / 60s Idle (In-Browser)</span>
-                <span class="sched-desc">Live ESPN scores, play-by-play &amp; in-game odds</span>
-              </div>
+            <button type="button" class="mob-faq-btn" data-view="faq" title="FAGquestions" onclick="window.setAppView('faq')">?</button>
+
+            <button type="button" class="slip-trigger" id="slip-trigger-btn" onclick="window.toggleSlipDrawer(true)">
+                <span class="slip-txt">Slip</span>
+                <span class="slip-count" id="slip-count-badge">0</span>
+            </button>
+        </div>
+    </div>
+    </header>
+
+    <!-- SLIM SINGLE-ROW TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-cluster">
+                <div class="brand" onclick="window.setAppView('picks')">
+                    <span class="brand-mark">D</span>
+                    <span>DixPix</span>
+                </div>
+                <div class="sport-seg" role="group" aria-label="Active Sport">
+                    <button type="button" class="sport-btn active-fb" id="btn-sport-nfl" onclick="window.setActiveSport('nfl')" title="NFL Football"><span class="sport-txt">NFL</span><span class="sport-short">NFL</span></button>
+                    <button type="button" class="sport-btn" id="btn-sport-ncaaf" onclick="window.setActiveSport('ncaaf')" title="NCAA College Football (FBS &amp; Bowls)"><span class="sport-txt">NCAAF</span><span class="sport-short">CFB</span></button>
+                    <button type="button" class="sport-btn" id="btn-sport-ncaab" onclick="window.setActiveSport('ncaab')" title="Men's College Basketball (NCAAB)"><span class="sport-txt">Men's CBB</span><span class="sport-short">CBB</span></button>
+                </div>
             </div>
-          </div>
 
-          <div class="sched-foot-note">
-            <span>Automated precision cloud triggers synced to America/New_York (allow ~2–4 minutes after each timestamp for sync &amp; publish).</span>
-            <span>Pre-kickoff / pre-tip lines freeze automatically once a game starts so halftime odds never overwrite closing receipts.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+            <nav class="nav-pills" id="desktop-nav">
+                <button type="button" class="nav-btn active" data-view="picks" onclick="window.setAppView('picks')">Picks</button>
+                <button type="button" class="nav-btn" id="nav-fivepack-btn" data-view="fivepack" onclick="window.setAppView('fivepack')">6-Pack &amp; Porky's</button>
+                <button type="button" class="nav-btn" id="nav-weather-btn" data-view="weather" onclick="window.setAppView('weather')">Weather Lab</button>
+                <button type="button" class="nav-btn" data-view="ledger" onclick="window.setAppView('ledger')">Ledger</button>
+                <button type="button" class="nav-btn" data-view="modules" onclick="window.setAppView('modules')">13 Modules</button>
+                <button type="button" class="nav-btn" data-view="faq" onclick="window.setAppView('faq')">FAGquestions</button>
+            </nav>
 
-  <!-- FILTER STRIP (Active on Picks View) -->
-  <div class="filter-bar" id="picks-filter-bar">
-    <div class="chip-group">
-      <button type="button" class="chip active" id="f-lg-NFL" onclick="window.setLeagueFilter('NFL')">NFL</button>
-      <button type="button" class="chip" id="f-lg-NCAA" onclick="window.setLeagueFilter('NCAA')">NCAAF</button>
-      <button type="button" class="chip" id="f-lg-ALL" onclick="window.setLeagueFilter('ALL')">All FB</button>
-      <button type="button" class="chip" id="f-ncaa-scope" style="display:none;" onclick="window.toggleNcaaTop25Filter()" title="Toggle between All FBS / Bowls / Army-Navy and Top-25 Ranked NCAAF Only">All FBS &amp; Bowls</button>
-      <span class="chip-divider"></span>
-      <button type="button" class="chip active" id="f-mk-ALL" onclick="window.setMarketFilter('ALL')">All Markets</button>
-      <button type="button" class="chip" id="f-mk-spread" onclick="window.setMarketFilter('spread')">Spreads</button>
-      <button type="button" class="chip" id="f-mk-total" onclick="window.setMarketFilter('total')">Totals</button>
-      <button type="button" class="chip" id="f-mk-moneyline" onclick="window.setMarketFilter('moneyline')">Moneyline</button>
-      <button type="button" class="chip" id="f-smash" onclick="window.toggleSmashFilter()">SMASH</button>
-      <button type="button" class="chip" id="f-weather" onclick="window.toggleWeatherFilter()">Weather Edge</button>
-    </div>
+            <div class="top-right">
+                <div class="mode-seg" role="group" aria-label="Engine Tier">
+                    <button type="button" class="mode-btn active-tip" id="btn-mode-tip" onclick="window.setEngineMode('tip')">Tip</button>
+                    <button type="button" class="mode-btn" id="btn-mode-bd" onclick="window.setEngineMode('balls_deep')">Balls Deep</button>
+                    <button type="button" class="mode-btn" id="btn-mode-dv" onclick="window.setEngineMode('davinci')">DaVinci</button>
+                </div>
 
-    <div class="chip-group">
-      <input type="text" class="search-input" id="picks-search-input" placeholder="Filter team..." oninput="window.setSearchFilter(this.value)" />
-      <select class="search-select" id="sort-select" onchange="window.setSortOrder(this.value)">
-        <option value="kickoff" selected>Sort: Kickoff Time</option>
-        <option value="ev">Sort: Best Confidence Edge</option>
-        <option value="prob">Sort: Highest Win %</option>
-        <option value="weather">Sort: Biggest Weather Shift</option>
-      </select>
-    </div>
-  </div>
+                <button type="button" class="mob-faq-btn" data-view="faq" title="FAGquestions" onclick="window.setAppView('faq')">?</button>
 
-
-  <!-- MEN'S CBB (NCAAB) FILTER STRIP (Active ONLY in Hoops Mode on Picks View) -->
-  <div class="filter-bar" id="hoops-filter-bar" style="display:none;">
-    <div class="chip-group">
-      <button type="button" class="chip active" id="hf-sc-ALL" onclick="window.setHoopsScopeFilter('ALL')">All D-I</button>
-      <button type="button" class="chip" id="hf-sc-TOP25" onclick="window.setHoopsScopeFilter('TOP25')">AP Top-25</button>
-      <button type="button" class="chip" id="hf-sc-POWER5" onclick="window.setHoopsScopeFilter('POWER5')">Power Conf</button>
-      <span class="chip-divider"></span>
-      <button type="button" class="chip active" id="hf-mk-ALL" onclick="window.setHoopsMarketFilter('ALL')">All Markets</button>
-      <button type="button" class="chip" id="hf-mk-spread" onclick="window.setHoopsMarketFilter('spread')">Spreads</button>
-      <button type="button" class="chip" id="hf-mk-total" onclick="window.setHoopsMarketFilter('total')">Totals</button>
-      <button type="button" class="chip" id="hf-mk-moneyline" onclick="window.setHoopsMarketFilter('moneyline')">Moneyline</button>
-      <button type="button" class="chip" id="hf-p1elite" onclick="window.toggleHoopsP1EliteFilter()" title="Show P1 Elite games (Tier A X7 + Tier B X10)">P1 Elite</button>
-      <button type="button" class="chip" id="hf-tiera" onclick="window.toggleHoopsTierAFilter()" title="Show Tier A (X7) games ONLY (Fade Hot-3W + Clutch FT)">Tier A</button>
-      <button type="button" class="chip" id="hf-x5" onclick="window.toggleHoopsX5Filter()" title="Show X5 Press/Zone Style Edge games ONLY">X5 Press/Zone</button>
-      <button type="button" class="chip" id="hf-rawdog" onclick="window.toggleHoopsRawDogFilter()" title="Show Raw Dog ML picks (Lean >=52.5% &amp; SMASH >=58.7%)">Raw Dogs</button>
-      <button type="button" class="chip" id="hf-smash" onclick="window.toggleHoopsSmashFilter()">SMASH</button>
-      <button type="button" class="chip" id="hf-arena" onclick="window.toggleHoopsArenaFilter()">Altitude / Site Edge</button>
-    </div>
-
-    <div class="chip-group">
-      <select class="search-select" id="hoops-badge-select" onchange="window.setHoopsBadgeFilter(this.value)" title="Filter Men's CBB board by any specific Block 3 badge">
-        <option value="ALL" selected>Badge: All Badges</option>
-        <option value="P1_ELITE">Badge: P1 Elite (X7 + X10)</option>
-        <option value="TIER_A_X7">Badge: Tier A (X7 Fade Hot + CFT)</option>
-        <option value="TIER_B_X10">Badge: Tier B (X10 Tight Closer + P/Z)</option>
-        <option value="TIER_C_X1">Badge: X1 Fade Hot Streak</option>
-        <option value="TIER_D_X2">Badge: X2 B2B / Altitude Edge</option>
-        <option value="TIER_E_X5">Badge: X5 Press/Zone Style Edge</option>
-        <option value="TOT_SMASH">Badge: Totals Under SMASH</option>
-        <option value="RAW_DOG">Badge: Raw Dogs (All)</option>
-        <option value="RAW_DOG_SMASH">Badge: Raw Dog SMASH (>=58.7%)</option>
-        <option value="REVERSE_STEAM_VETO">Badge: Reverse-Steam Veto</option>
-        <option value="HOT_STREAK_VETO">Badge: Hot-Streak Veto</option>
-        <option value="DIVERGENCE">Badge: Divergence Quarantine</option>
-      </select>
-      <input type="text" class="search-input" id="hoops-search-input" placeholder="Filter team or arena..." oninput="window.setHoopsSearchFilter(this.value)" />
-      <select class="search-select" id="hoops-sort-select" onchange="window.setHoopsSortOrder(this.value)">
-        <option value="tipoff" selected>Sort: Tip-Off Time</option>
-        <option value="ev">Sort: Best Confidence Edge</option>
-        <option value="prob">Sort: Highest Win %</option>
-        <option value="arena">Sort: Biggest Altitude/Site Shift</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- MAIN APPLICATION WORKSPACE -->
-  <main class="main-wrap">
-
-    <!-- VIEW 1: PICKFINDER-STYLE PICKS FEED + SPLIT RESEARCH INSPECTOR -->
-    <section class="view-section active" id="view-picks">
-      <div class="split-board">
-        <div class="feed-col" id="picks-feed-list">
-          <div class="empty-state">Loading live DixPix slate from data.json...</div>
-        </div>
-
-        <div class="inspector-wrap" id="inspector-wrap">
-          <div class="inspector-card" id="pick-inspector">
-            <div class="empty-state" style="border:none;">Select any pick to open Weather &amp; Model Research.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: FLAGSHIP 5-PACK & PORKY'S SAFE FLOOR FADES -->
-    <section class="view-section" id="view-fivepack">
-      <div class="section-head">
-        <div class="chip-group">
-          <button type="button" class="chip active" id="fp-tab-main" onclick="window.setFivePackView('main_stage')">Flagship 6-Pack</button>
-          <button type="button" class="chip" id="fp-tab-porkys" onclick="window.setFivePackView('porkys')">Porky's Safe Floor Fades</button>
-        </div>
-        <div class="chip-group">
-          <button type="button" class="chip" onclick="window.loadFlagshipPreset(true, false, false)">+ Load Ménage (3)</button>
-          <button type="button" class="chip" id="fp-load-all-btn" onclick="window.loadFlagshipPreset(false, false, false)">+ Load Full 6-Pack</button>
-          <button type="button" class="chip" onclick="window.loadPorkysPreset(event)">+ Load Porky's Fades</button>
-        </div>
-      </div>
-      <div id="flagship-five-pack-container" class="feed-col"></div>
-    </section>
-
-    <!-- VIEW 3: SYNOPTIC WEATHER, AIR DENSITY & 10-ZONE ALTITUDE LAB -->
-    <section class="view-section" id="view-weather">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" id="weather-section-title">Synoptic Weather, Air Density &amp; 10-Zone Altitude Lab</h2>
-          <p class="section-sub" id="weather-section-sub">Live Open-Meteo barometrics, kick/pass drag shifts (&Delta;D_FG / &Delta;Y), somatic density, and Q1–Q4 hypoxic ascent curves.</p>
-        </div>
-        <div class="chip-group">
-          <button type="button" class="chip active" id="wl-view-cards" onclick="window.setWeatherLabView('cards')">Cards</button>
-          <button type="button" class="chip" id="wl-view-table" onclick="window.setWeatherLabView('table')">Lab Table</button>
-        </div>
-      </div>
-      <div id="weather-lab-grid" class="card-grid-2"></div>
-      <div id="biolab-container" class="table-box" style="display:none;"></div>
-    </section>
-
-    <!-- VIEW 4: LIVING HISTORICAL LEDGER & 8 SCOREBOARD VAULTS -->
-    <section class="view-section" id="view-ledger">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Living Historical Archive &amp; Auto-Graded Ledger</h2>
-          <p class="section-sub" id="ledger-section-sub">Lines lock automatically at kickoff and grade live against ESPN final scores (SMASH &ge; +10.0% EV; Divergences tracked in their own quarantined vault).</p>
-        </div>
-        <span class="badge b-cyan">AUTO-GRADED VIA ESPN</span>
-      </div>
-      <div id="ledger-container"></div>
-    </section>
-
-    <!-- VIEW 5: 13-MODULE COMPENDIUM, TELEMETRY & HORSECOCKS -->
-    <section class="view-section" id="view-modules">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" id="modules-section-title">13-Module Fibonacci Compendium (&Sigma;F = 76)</h2>
-          <p class="section-sub" id="modules-section-sub">Full-slate module telemetry, Fibonacci tier weighting, and Home ATS spread-cover probabilities (with Outright ML Winner shown per matchup).</p>
-        </div>
-        <div class="chip-group">
-          <button type="button" class="chip active" id="mod-tab-comp" onclick="window.setModulesSubView('compendium')">Compendium Matrix</button>
-          <button type="button" class="chip" id="mod-tab-tel" onclick="window.setModulesSubView('telemetry')">Spread Telemetry</button>
-          <button type="button" class="chip" id="mod-tab-guide" onclick="window.toggleModuleGuide()">How to Read ▼</button>
-          <button type="button" class="chip" id="mod-tab-horse" onclick="window.toggleHorseCocks()">HorseCoCKs</button>
-        </div>
-      </div>
-
-      <!-- Explicit Home-Team Perspective Callout -->
-      <div class="home-perspective-banner">
-        <div style="font-size:12.5px; color:var(--text-2); line-height:1.5;">
-          <strong style="color:var(--text-1);">Home-Team Frame Rule:</strong> Every column and variable in the 13-Module Compendium below feeds directly into the <strong style="color:var(--cyan);">Home Team's Spread-Cover Probability — Home ATS Cover (P_agg) (separate from the Outright ML Winner shown under each matchup)</strong>. Even when M8 (Travel CSI) or M11 (10-Zone Altitude) measures strain hitting the visiting team, it enters the composite as an edge for or against the Home Team.
-        </div>
-        <button type="button" class="chip" onclick="window.setAppView('faq')">Full Guide in FAGquestions →</button>
-      </div>
-
-      <!-- Collapsible On-Page Module Reading Guide -->
-      <div id="module-reader-guide" class="module-guide-grid" style="display:none;">
-        <div class="guide-tile">
-          <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--cyan); margin-bottom:5px;">M7 AIR DENSITY (&rho;) &amp; M8 CIRCADIAN (CSI)</div>
-          <strong>M7:</strong> Sea-level baseline is <strong>1.225 kg/m&sup3;</strong> (domes lock at 1.204). Lower = thinner air (balls fly farther); higher = cold/heavy air (drags kicks &amp; deep throws).<br />
-          <strong>M8:</strong> Measures the <strong>away team's</strong> travel/jet-lag strain. <strong>Red (&gt; 0.80) helps the Home Team</strong> because the visitor is travel-compromised.
-        </div>
-        <div class="guide-tile">
-          <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--cyan); margin-bottom:5px;">M11 BIO + 10-ZONE ELEVATION (&Psi;_elev)</div>
-          Tracks the road team's elevation climb (<strong>ASCE</strong>) or drop (<strong>DESC</strong>) across 10 Fibonacci zones. Uses <strong>spread sign convention</strong>—negative point values (e.g. <strong>-1.52 pts</strong>) shift the fair spread in favor of the <strong>Home Team</strong>. Zone 7+ climbs override M13 hype.
-        </div>
-        <div class="guide-tile">
-          <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--emerald); margin-bottom:5px;">M12 TURNOVER EPA &amp; M13 SACRED GEO</div>
-          <strong>M12:</strong> Net 4Q-weighted takeaway value (Home minus Away). <strong>Green (+)</strong> favors Home; <strong>Red (-)</strong> favors Away.<br />
-          <strong>M13:</strong> First number (e.g. <code>1.08x</code>) is the underdog's ambush multiplier; the signed number in parentheses flips it into the <strong>Home Team's</strong> edge.
-        </div>
-        <div class="guide-tile">
-          <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--gold); margin-bottom:5px;">MASTER SCORE (&Omega;_fib) &amp; HOME ATS COVER (P_agg)</div>
-          Combines Tier 1 (34), Tier 2 (21), Tier 3 (13), Tier 4 (8), and M13 into the <strong>Home Team's</strong> aggregate cover probability. <strong>&gt; 52.4% (Green)</strong> clears -110 break-even for the Home side; <strong>&lt; 52.4% (Red)</strong> leans Away.
-        </div>
-      </div>
-
-      <!-- Optional HorseCoCKs Teaser Stage -->
-      <div id="horsecocks-stage-wrap" style="display:none;">
-        <div class="horsecocks-stage">
-          <div class="caution-tape caution-tape-1"></div>
-          <div class="caution-tape caution-tape-2"></div>
-          <div class="horsecocks-center">
-            <div class="mono" style="font-size:11px; font-weight:800; color:var(--text-2); letter-spacing:0.16em; margin-bottom:8px;">
-              DIXPIX PROUDLY PRESENTS
+                <button type="button" class="slip-trigger" id="slip-trigger-btn" onclick="window.toggleSlipDrawer(true)">
+                    <span class="slip-txt">Slip</span>
+                    <span class="slip-count" id="slip-count-badge">0</span>
+                </button>
             </div>
-            <div class="horsecocks-title">HorseCoCKs</div>
-            <div class="mono" style="font-size:13px; font-weight:700; color:var(--gold); margin-top:8px;">
-              (Horse Calculations of Card Keepers)
+        </div>
+
+        <!-- SLIM SINGLE-ROW TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand-cluster">
+                    <div class="brand" onclick="window.setAppView('picks')">
+                        <span class="brand-mark">D</span>
+                        <span>DixPix</span>
+                    </div>
+                    <div class="sport-seg" role="group" aria-label="Active Sport">
+                        <button type="button" class="sport-btn active-fb" id="btn-sport-nfl" onclick="window.setActiveSport('nfl')" title="NFL Football"><span class="sport-txt">NFL</span><span class="sport-short">NFL</span></button>
+                        <button type="button" class="sport-btn" id="btn-sport-ncaaf" onclick="window.setActiveSport('ncaaf')" title="NCAA College Football (FBS &amp; Bowls)"><span class="sport-txt">NCAAF</span><span class="sport-short">CFB</span></button>
+                        <button type="button" class="sport-btn" id="btn-sport-ncaab" onclick="window.setActiveSport('ncaab')" title="Men's College Basketball (NCAAB)"><span class="sport-txt">Men's CBB</span><span class="sport-short">CBB</span></button>
+                    </div>
+                </div>
+
+                <nav class="nav-pills" id="desktop-nav">
+                    <button type="button" class="nav-btn active" data-view="picks" onclick="window.setAppView('picks')">Picks</button>
+                    <button type="button" class="nav-btn" id="nav-fivepack-btn" data-view="fivepack" onclick="window.setAppView('fivepack')">6-Pack &amp; Porky's</button>
+                    <button type="button" class="nav-btn" id="nav-weather-btn" data-view="weather" onclick="window.setAppView('weather')">Weather Lab</button>
+                    <button type="button" class="nav-btn" data-view="ledger" onclick="window.setAppView('ledger')">Ledger</button>
+                    <button type="button" class="nav-btn" data-view="modules" onclick="window.setAppView('modules')">13 Modules</button>
+                    <button type="button" class="nav-btn" data-view="faq" onclick="window.setAppView('faq')">FAGquestions</button>
+                </nav>
+
+                <div class="top-right">
+                    <div class="mode-seg" role="group" aria-label="Engine Tier">
+                        <button type="button" class="mode-btn active-tip" id="btn-mode-tip" onclick="window.setEngineMode('tip')">Tip</button>
+                        <button type="button" class="mode-btn" id="btn-mode-bd" onclick="window.setEngineMode('balls_deep')">Balls Deep</button>
+                        <button type="button" class="mode-btn" id="btn-mode-dv" onclick="window.setEngineMode('davinci')">DaVinci</button>
+                    </div>
+
+                    <button type="button" class="mob-faq-btn" data-view="faq" title="FAGquestions" onclick="window.setAppView('faq')">?</button>
+
+                    <button type="button" class="slip-trigger" id="slip-trigger-btn" onclick="window.toggleSlipDrawer(true)">
+                        <span class="slip-txt">Slip</span>
+                        <span class="slip-count" id="slip-count-badge">0</span>
+                    </button>
+                </div>
             </div>
-            <div class="red-stamp">COMING SOON</div>
-          </div>
+
+            <!-- Slim DaVinci Game-Script Status Bar (opens only in DaVinci mode) -->
+            <div class="davinci-bar" id="davinci-bar">
+                <div class="davinci-bar-inner">
+                    <span class="mono" id="davinci-bar-msg" style="font-size:11px; font-weight:800; color:var(--gold);">
+                        DAVINCI GAME-SCRIPT SIMULATOR ACTIVE — Select any matchup to bend Margin (&plusmn;30 pts) &amp; Total (&plusmn;20 pts) in the Research Inspector
+                    </span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="badge b-gold" id="davinci-custom-count">0 Custom Scripts</span>
+                        <button type="button" class="chip" style="padding:3px 9px; font-size:11px;" onclick="window.resetAllDaVinciScripts()">Reset All</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Odds Refresh & Automated Scraper Schedule Strip -->
+            <div class="schedule-bar" id="scraper-schedule-bar">
+                <div class="schedule-bar-inner">
+                    <div class="sched-left">
+                        <span class="sched-dot" aria-hidden="true"></span>
+                        <span class="sched-label">ODDS REFRESH</span>
+                        <span class="sched-summary" id="sched-inline-summary">Football: Hourly Live Odds (:32, 8:32a–11:32p + 3:32a) | Consensus Locks (:02) &amp; 30m METAR Weather ET</span>
+                    </div>
+                    <div class="sched-right">
+                        <span class="sched-pill">Last Sync: <strong id="sched-last-sync">Syncing...</strong></span>
+                        <span class="sched-pill">Next Run: <strong id="sched-next-run">Calculating...</strong></span>
+                        <button type="button" class="chip" id="sched-toggle-btn" style="padding:2px 9px; font-size:10.5px;" onclick="window.toggleScraperSchedule()">Full Schedule</button>
+                    </div>
+                </div>
+
+                <div class="sched-panel" id="scraper-schedule-panel">
+                    <div class="sched-panel-inner">
+                        <div class="sched-grid">
+                            <div class="sched-card active-sport-card" id="sched-card-football">
+                                <div class="sched-card-head">
+                                    <span>FOOTBALL SCRAPER (NFL &amp; NCAA · SEP–FEB)</span>
+                                    <span class="badge b-cyan" id="sched-fb-updated">data.json</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Hourly (:32 · 8:32 AM–11:32 PM + 3:32 AM ET)</span>
+                                    <span class="sched-desc">Live spreads, totals, moneylines, weather &amp; grading</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Mon–Fri: 11:02 AM &amp; 7:02 PM ET (+Thu 9:02 AM)</span>
+                                    <span class="sched-desc">Multi-book consensus locks + Thu Weekly 6-Pack freeze</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Sat: 11:02 AM, 2:02 PM, 5:02 PM, 8:02 PM ET</span>
+                                    <span class="sched-desc">Full NCAA Saturday kickoff locks &amp; live grading</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Sun: 8:02 AM, 12:02 PM, 3:02 PM, 7:02 PM ET</span>
+                                    <span class="sched-desc">Morning board + post-inactives 1p, 4:25p &amp; SNF locks</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Every 30 Min (:11 &amp; :41 · 11 AM–11 PM ET)</span>
+                                    <span class="sched-desc">NOAA METAR/SPECI &amp; NWS Alerts pre-kickoff weather check</span>
+                                </div>
+                            </div>
+
+                            <div class="sched-card" id="sched-card-ncaab">
+                                <div class="sched-card-head">
+                                    <span>MEN'S CBB SCRAPER (NCAAB · NOV–APR)</span>
+                                    <span class="badge b-cbb" id="sched-cbb-updated">hoops_data.json</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Hourly (:15 · 9:15 AM–11:15 PM + 1:15 AM ET)</span>
+                                    <span class="sched-desc">Live spreads, totals, moneylines &amp; overnight grading</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Daily 8:45 AM &amp; 11:45 AM ET</span>
+                                    <span class="sched-desc">Morning board &amp; early / MTE midday tip-off locks</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Daily 5:45 PM &amp; 8:45 PM ET</span>
+                                    <span class="sched-desc">Primetime East/Central &amp; West Coast late tip-off locks</span>
+                                </div>
+                                <div class="sched-row">
+                                    <span class="sched-time">Every 15s Live / 60s Idle (In-Browser)</span>
+                                    <span class="sched-desc">Live ESPN scores, play-by-play &amp; in-game odds</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sched-foot-note">
+                            <span>Automated precision cloud triggers synced to America/New_York (allow ~2–4 minutes after each timestamp for sync &amp; publish).</span>
+                            <span>Pre-kickoff / pre-tip lines freeze automatically once a game starts so halftime odds never overwrite closing receipts.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- FILTER STRIP (Active on Picks View) -->
+        <div class="filter-bar" id="picks-filter-bar">
+            <div class="chip-group">
+                <button type="button" class="chip active" id="f-lg-NFL" onclick="window.setLeagueFilter('NFL')">NFL</button>
+                <button type="button" class="chip" id="f-lg-NCAA" onclick="window.setLeagueFilter('NCAA')">NCAAF</button>
+                <button type="button" class="chip" id="f-lg-ALL" onclick="window.setLeagueFilter('ALL')">All FB</button>
+                <button type="button" class="chip" id="f-ncaa-scope" style="display:none;" onclick="window.toggleNcaaTop25Filter()" title="Toggle between All FBS / Bowls / Army-Navy and Top-25 Ranked NCAAF Only">All FBS &amp; Bowls</button>
+                <span class="chip-divider"></span>
+                <button type="button" class="chip active" id="f-mk-ALL" onclick="window.setMarketFilter('ALL')">All Markets</button>
+                <button type="button" class="chip" id="f-mk-spread" onclick="window.setMarketFilter('spread')">Spreads</button>
+                <button type="button" class="chip" id="f-mk-total" onclick="window.setMarketFilter('total')">Totals</button>
+                <button type="button" class="chip" id="f-mk-moneyline" onclick="window.setMarketFilter('moneyline')">Moneyline</button>
+                <button type="button" class="chip" id="f-smash" onclick="window.toggleSmashFilter()">SMASH</button>
+                <button type="button" class="chip" id="f-weather" onclick="window.toggleWeatherFilter()">Weather Edge</button>
+            </div>
+
+            <div class="chip-group">
+                <input type="text" class="search-input" id="picks-search-input" placeholder="Filter team..." oninput="window.setSearchFilter(this.value)" />
+                <select class="search-select" id="sort-select" onchange="window.setSortOrder(this.value)">
+                    <option value="kickoff" selected>Sort: Kickoff Time</option>
+                    <option value="ev">Sort: Best Confidence Edge</option>
+                    <option value="prob">Sort: Highest Win %</option>
+                    <option value="weather">Sort: Biggest Weather Shift</option>
+                </select>
+            </div>
         </div>
-      </div>
 
-      <!-- Compendium Matrix Table -->
-      <div id="modules-compendium-panel">
-        <div class="table-box">
-          <table class="pf-table">
-            <thead id="compendium-table-head">
-              <tr>
-                <th>Matchup</th>
-                <th>M7 Air Density (&rho;)</th>
-                <th>M8 Circadian (CSI)</th>
-                <th>M11 Bio + 10-Zone (&Psi;_elev)</th>
-                <th>M12 Turnover EPA</th>
-                <th>M13 Sacred Geo (M_rise)</th>
-                <th>Home Master (&Omega;_fib)</th>
-                <th>Home ATS Cover (P_agg)</th>
-              </tr>
-            </thead>
-            <tbody id="compendium-board-body"></tbody>
-          </table>
+
+        <!-- MEN'S CBB (NCAAB) FILTER STRIP (Active ONLY in Hoops Mode on Picks View) -->
+        <div class="filter-bar" id="hoops-filter-bar" style="display:none;">
+            <div class="chip-group">
+                <button type="button" class="chip active" id="hf-sc-ALL" onclick="window.setHoopsScopeFilter('ALL')">All D-I</button>
+                <button type="button" class="chip" id="hf-sc-TOP25" onclick="window.setHoopsScopeFilter('TOP25')">AP Top-25</button>
+                <button type="button" class="chip" id="hf-sc-POWER5" onclick="window.setHoopsScopeFilter('POWER5')">Power Conf</button>
+                <span class="chip-divider"></span>
+                <button type="button" class="chip active" id="hf-mk-ALL" onclick="window.setHoopsMarketFilter('ALL')">All Markets</button>
+                <button type="button" class="chip" id="hf-mk-spread" onclick="window.setHoopsMarketFilter('spread')">Spreads</button>
+                <button type="button" class="chip" id="hf-mk-total" onclick="window.setHoopsMarketFilter('total')">Totals</button>
+                <button type="button" class="chip" id="hf-mk-moneyline" onclick="window.setHoopsMarketFilter('moneyline')">Moneyline</button>
+                <button type="button" class="chip" id="hf-p1elite" onclick="window.toggleHoopsP1EliteFilter()" title="Show P1 Elite games (Tier A X7 + Tier B X10)">P1 Elite</button>
+                <button type="button" class="chip" id="hf-tiera" onclick="window.toggleHoopsTierAFilter()" title="Show Tier A (X7) games ONLY (Fade Hot-3W + Clutch FT)">Tier A</button>
+                <button type="button" class="chip" id="hf-x5" onclick="window.toggleHoopsX5Filter()" title="Show X5 Press/Zone Style Edge games ONLY">X5 Press/Zone</button>
+                <button type="button" class="chip" id="hf-rawdog" onclick="window.toggleHoopsRawDogFilter()" title="Show Raw Dog ML picks (Lean >=52.5% &amp; SMASH >=58.7%)">Raw Dogs</button>
+                <button type="button" class="chip" id="hf-smash" onclick="window.toggleHoopsSmashFilter()">SMASH</button>
+                <button type="button" class="chip" id="hf-arena" onclick="window.toggleHoopsArenaFilter()">Altitude / Site Edge</button>
+            </div>
+
+            <div class="chip-group">
+                <select class="search-select" id="hoops-badge-select" onchange="window.setHoopsBadgeFilter(this.value)" title="Filter Men's CBB board by any specific Block 3 badge">
+                    <option value="ALL" selected>Badge: All Badges</option>
+                    <option value="P1_ELITE">Badge: P1 Elite (X7 + X10)</option>
+                    <option value="TIER_A_X7">Badge: Tier A (X7 Fade Hot + CFT)</option>
+                    <option value="TIER_B_X10">Badge: Tier B (X10 Tight Closer + P/Z)</option>
+                    <option value="TIER_C_X1">Badge: X1 Fade Hot Streak</option>
+                    <option value="TIER_D_X2">Badge: X2 B2B / Altitude Edge</option>
+                    <option value="TIER_E_X5">Badge: X5 Press/Zone Style Edge</option>
+                    <option value="TOT_SMASH">Badge: Totals Under SMASH</option>
+                    <option value="RAW_DOG">Badge: Raw Dogs (All)</option>
+                    <option value="RAW_DOG_SMASH">Badge: Raw Dog SMASH (>=58.7%)</option>
+                    <option value="REVERSE_STEAM_VETO">Badge: Reverse-Steam Veto</option>
+                    <option value="HOT_STREAK_VETO">Badge: Hot-Streak Veto</option>
+                    <option value="DIVERGENCE">Badge: Divergence Quarantine</option>
+                </select>
+                <input type="text" class="search-input" id="hoops-search-input" placeholder="Filter team or arena..." oninput="window.setHoopsSearchFilter(this.value)" />
+                <select class="search-select" id="hoops-sort-select" onchange="window.setHoopsSortOrder(this.value)">
+                    <option value="tipoff" selected>Sort: Tip-Off Time</option>
+                    <option value="ev">Sort: Best Confidence Edge</option>
+                    <option value="prob">Sort: Highest Win %</option>
+                    <option value="arena">Sort: Biggest Altitude/Site Shift</option>
+                </select>
+            </div>
         </div>
-      </div>
 
-      <!-- Spread Telemetry Table -->
-      <div id="modules-telemetry-panel" style="display:none;">
-        <div id="telemetry-container" class="table-box"></div>
-      </div>
-    </section>
+        <!-- MAIN APPLICATION WORKSPACE -->
+        <main class="main-wrap">
 
-    <!-- VIEW 6: FAGQUESTIONS (FREQUENTLY ASKED GAMBLING QUESTIONS + BADGES & MONIKERS SUB-TAB) -->
-    <section class="view-section" id="view-faq">
-      <div class="faq-hero">
-        <div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-            <h2 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">FAGquestions</h2>
-            <span class="badge b-gold">FREQUENTLY ASKED GAMBLING QUESTIONS</span>
-          </div>
-          <p style="font-size:12.5px; color:var(--text-2);">
-            Complete plain-English walkthrough of how to use DixPix, decode every Badge &amp; Moniker, read all 13 modules, and build cleaner tickets.
-          </p>
+            <!-- VIEW 1: PICKFINDER-STYLE PICKS FEED + SPLIT RESEARCH INSPECTOR -->
+            <section class="view-section active" id="view-picks">
+                <div class="split-board">
+                    <div class="feed-col" id="picks-feed-list">
+                        <div class="empty-state">Loading live DixPix slate from data.json...</div>
+                    </div>
+
+                    <div class="inspector-wrap" id="inspector-wrap">
+                        <div class="inspector-card" id="pick-inspector">
+                            <div class="empty-state" style="border:none;">Select any pick to open Weather &amp; Model Research.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: FLAGSHIP 5-PACK & PORKY'S SAFE FLOOR FADES -->
+            <section class="view-section" id="view-fivepack">
+                <div class="section-head">
+                    <div class="chip-group">
+                        <button type="button" class="chip active" id="fp-tab-main" onclick="window.setFivePackView('main_stage')">Flagship 6-Pack</button>
+                        <button type="button" class="chip" id="fp-tab-porkys" onclick="window.setFivePackView('porkys')">Porky's Safe Floor Fades</button>
+                    </div>
+                    <div class="chip-group">
+                        <button type="button" class="chip" onclick="window.loadFlagshipPreset(true, false, false)">+ Load Ménage (3)</button>
+                        <button type="button" class="chip" id="fp-load-all-btn" onclick="window.loadFlagshipPreset(false, false, false)">+ Load Full 6-Pack</button>
+                        <button type="button" class="chip" onclick="window.loadPorkysPreset(event)">+ Load Porky's Fades</button>
+                    </div>
+                </div>
+                <div id="flagship-five-pack-container" class="feed-col"></div>
+            </section>
+
+            <!-- VIEW 3: SYNOPTIC WEATHER, AIR DENSITY & 10-ZONE ALTITUDE LAB -->
+            <section class="view-section" id="view-weather">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title" id="weather-section-title">Synoptic Weather, Air Density &amp; 10-Zone Altitude Lab</h2>
+                        <p class="section-sub" id="weather-section-sub">Live Open-Meteo barometrics, kick/pass drag shifts (&Delta;D_FG / &Delta;Y), somatic density, and Q1–Q4 hypoxic ascent curves.</p>
+                    </div>
+                    <div class="chip-group">
+                        <button type="button" class="chip active" id="wl-view-cards" onclick="window.setWeatherLabView('cards')">Cards</button>
+                        <button type="button" class="chip" id="wl-view-table" onclick="window.setWeatherLabView('table')">Lab Table</button>
+                    </div>
+                </div>
+                <div id="weather-lab-grid" class="card-grid-2"></div>
+                <div id="biolab-container" class="table-box" style="display:none;"></div>
+            </section>
+
+            <!-- VIEW 4: LIVING HISTORICAL LEDGER & 8 SCOREBOARD VAULTS -->
+            <section class="view-section" id="view-ledger">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">Living Historical Archive &amp; Auto-Graded Ledger</h2>
+                        <p class="section-sub" id="ledger-section-sub">Lines lock automatically at kickoff and grade live against ESPN final scores (SMASH &ge; +10.0% EV; Divergences tracked in their own quarantined vault).</p>
+                    </div>
+                    <span class="badge b-cyan">AUTO-GRADED VIA ESPN</span>
+                </div>
+                <div id="ledger-container"></div>
+            </section>
+
+            <!-- VIEW 5: 13-MODULE COMPENDIUM, TELEMETRY & HORSECOCKS -->
+            <section class="view-section" id="view-modules">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title" id="modules-section-title">13-Module Fibonacci Compendium (&Sigma;F = 76)</h2>
+                        <p class="section-sub" id="modules-section-sub">Full-slate module telemetry, Fibonacci tier weighting, and Home ATS spread-cover probabilities (with Outright ML Winner shown per matchup).</p>
+                    </div>
+                    <div class="chip-group">
+                        <button type="button" class="chip active" id="mod-tab-comp" onclick="window.setModulesSubView('compendium')">Compendium Matrix</button>
+                        <button type="button" class="chip" id="mod-tab-tel" onclick="window.setModulesSubView('telemetry')">Spread Telemetry</button>
+                        <button type="button" class="chip" id="mod-tab-guide" onclick="window.toggleModuleGuide()">How to Read ▼</button>
+                        <button type="button" class="chip" id="mod-tab-horse" onclick="window.toggleHorseCocks()">HorseCoCKs</button>
+                    </div>
+                </div>
+
+                <!-- Explicit Home-Team Perspective Callout -->
+                <div class="home-perspective-banner">
+                    <div style="font-size:12.5px; color:var(--text-2); line-height:1.5;">
+                        <strong style="color:var(--text-1);">Home-Team Frame Rule:</strong> Every column and variable in the 13-Module Compendium below feeds directly into the <strong style="color:var(--cyan);">Home Team's Spread-Cover Probability — Home ATS Cover (P_agg) (separate from the Outright ML Winner shown under each matchup)</strong>. Even when M8 (Travel CSI) or M11 (10-Zone Altitude) measures strain hitting the visiting team, it enters the composite as an edge for or against the Home Team.
+                    </div>
+                    <button type="button" class="chip" onclick="window.setAppView('faq')">Full Guide in FAGquestions →</button>
+                </div>
+
+                <!-- Collapsible On-Page Module Reading Guide -->
+                <div id="module-reader-guide" class="module-guide-grid" style="display:none;">
+                    <div class="guide-tile">
+                        <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--cyan); margin-bottom:5px;">M7 AIR DENSITY (&rho;) &amp; M8 CIRCADIAN (CSI)</div>
+                        <strong>M7:</strong> Sea-level baseline is <strong>1.225 kg/m&sup3;</strong> (domes lock at 1.204). Lower = thinner air (balls fly farther); higher = cold/heavy air (drags kicks &amp; deep throws).<br />
+                        <strong>M8:</strong> Measures the <strong>away team's</strong> travel/jet-lag strain. <strong>Red (&gt; 0.80) helps the Home Team</strong> because the visitor is travel-compromised.
+                    </div>
+                    <div class="guide-tile">
+                        <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--cyan); margin-bottom:5px;">M11 BIO + 10-ZONE ELEVATION (&Psi;_elev)</div>
+                        Tracks the road team's elevation climb (<strong>ASCE</strong>) or drop (<strong>DESC</strong>) across 10 Fibonacci zones. Uses <strong>spread sign convention</strong>—negative point values (e.g. <strong>-1.52 pts</strong>) shift the fair spread in favor of the <strong>Home Team</strong>. Zone 7+ climbs override M13 hype.
+                    </div>
+                    <div class="guide-tile">
+                        <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--emerald); margin-bottom:5px;">M12 TURNOVER EPA &amp; M13 SACRED GEO</div>
+                        <strong>M12:</strong> Net 4Q-weighted takeaway value (Home minus Away). <strong>Green (+)</strong> favors Home; <strong>Red (-)</strong> favors Away.<br />
+                        <strong>M13:</strong> First number (e.g. <code>1.08x</code>) is the underdog's ambush multiplier; the signed number in parentheses flips it into the <strong>Home Team's</strong> edge.
+                    </div>
+                    <div class="guide-tile">
+                        <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--gold); margin-bottom:5px;">MASTER SCORE (&Omega;_fib) &amp; HOME ATS COVER (P_agg)</div>
+                        Combines Tier 1 (34), Tier 2 (21), Tier 3 (13), Tier 4 (8), and M13 into the <strong>Home Team's</strong> aggregate cover probability. <strong>&gt; 52.4% (Green)</strong> clears -110 break-even for the Home side; <strong>&lt; 52.4% (Red)</strong> leans Away.
+                    </div>
+                </div>
+
+                <!-- Optional HorseCoCKs Teaser Stage -->
+                <div id="horsecocks-stage-wrap" style="display:none;">
+                    <div class="horsecocks-stage">
+                        <div class="caution-tape caution-tape-1"></div>
+                        <div class="caution-tape caution-tape-2"></div>
+                        <div class="horsecocks-center">
+                            <div class="mono" style="font-size:11px; font-weight:800; color:var(--text-2); letter-spacing:0.16em; margin-bottom:8px;">
+                                DIXPIX PROUDLY PRESENTS
+                            </div>
+                            <div class="horsecocks-title">HorseCoCKs</div>
+                            <div class="mono" style="font-size:13px; font-weight:700; color:var(--gold); margin-top:8px;">
+                                (Horse Calculations of Card Keepers)
+                            </div>
+                            <div class="red-stamp">COMING SOON</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compendium Matrix Table -->
+                <div id="modules-compendium-panel">
+                    <div class="table-box">
+                        <table class="pf-table">
+                            <thead id="compendium-table-head">
+                                <tr>
+                                    <th>Matchup</th>
+                                    <th>M7 Air Density (&rho;)</th>
+                                    <th>M8 Circadian (CSI)</th>
+                                    <th>M11 Bio + 10-Zone (&Psi;_elev)</th>
+                                    <th>M12 Turnover EPA</th>
+                                    <th>M13 Sacred Geo (M_rise)</th>
+                                    <th>Home Master (&Omega;_fib)</th>
+                                    <th>Home ATS Cover (P_agg)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compendium-board-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Spread Telemetry Table -->
+                <div id="modules-telemetry-panel" style="display:none;">
+                    <div id="telemetry-container" class="table-box"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: FAGQUESTIONS (FREQUENTLY ASKED GAMBLING QUESTIONS + BADGES & MONIKERS SUB-TAB) -->
+            <section class="view-section" id="view-faq">
+                <div class="faq-hero">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                            <h2 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">FAGquestions</h2>
+                            <span class="badge b-gold">FREQUENTLY ASKED GAMBLING QUESTIONS</span>
+                        </div>
+                        <p style="font-size:12.5px; color:var(--text-2);">
+                            Complete plain-English walkthrough of how to use DixPix, decode every Badge &amp; Moniker, read all 13 modules, and build cleaner tickets.
+                        </p>
+                    </div>
+                    <div class="chip-group">
+                        <button type="button" class="chip active-gold" onclick="window.setFaqSubTab('badges')">Badges &amp; Monikers &rarr;</button>
+                        <button type="button" class="chip" onclick="window.setAppView('picks')">← Back to Picks</button>
+                    </div>
+                </div>
+
+                <div class="faq-subtabs-bar" role="tablist" aria-label="FAGquestions Sections">
+                    <button type="button" class="faq-subtab active" id="faq-subtab-questions" role="tab" aria-selected="true" onclick="window.setFaqSubTab('questions')">
+                        <span>FAGquestions Handbook</span>
+                        <span class="faq-subtab-count" id="faq-q-count">9</span>
+                    </button>
+                    <button type="button" class="faq-subtab" id="faq-subtab-badges" role="tab" aria-selected="false" onclick="window.setFaqSubTab('badges')">
+                        <span>Badges &amp; Monikers</span>
+                        <span class="faq-subtab-count is-accent" id="faq-badge-count">22</span>
+                    </button>
+                </div>
+
+                <div id="faq-panel-questions">
+                    <div class="faq-list" id="faq-accordion-list"></div>
+                </div>
+
+                <div id="faq-panel-badges" style="display:none;">
+                    <div id="faq-badges-glossary"></div>
+                </div>
+
+                <div class="faq-thanks-card">
+                    <div>
+                        <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--gold); letter-spacing:0.06em; margin-bottom:4px;">
+                            SPECIAL SHOUTOUT
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:var(--text-1);">
+                            We'd like to thank our Frequent Anonymous Gamblers to help make this platform possible!
+                        </div>
+                    </div>
+                    <span class="badge b-cyan">COMMUNITY BUILT</span>
+                </div>
+            </section>
+
+            <!-- SUBTLE GLOBAL FOOTER -->
+            <footer class="app-footer">
+                <span>We'd like to thank our Frequent Anonymous Gamblers to help make this platform possible!</span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="chip" style="padding:3px 10px; font-size:11px;" onclick="window.toggleScraperSchedule(true)">Odds Schedule</button>
+                    <button type="button" class="chip" style="padding:3px 10px; font-size:11px;" onclick="window.setAppView('faq')">FAGquestions</button>
+                    <span class="mono" style="font-size:10.5px;">For informational &amp; entertainment purposes only · Not a sportsbook · 21+</span>
+                </div>
+            </footer>
+
+        </main>
+
+        <!-- CROSS-PLATFORM SLIDE-OVER SLIP & ROUND ROBIN DRAWER -->
+        <div class="drawer-backdrop" id="drawer-backdrop" onclick="window.closeAllOverlays()"></div>
+        <aside class="slip-drawer" id="slip-drawer" aria-label="Bet Slip and Round Robin Calculator">
+            <div class="drawer-head">
+                <div>
+                    <div style="font-weight:800; font-size:15px;">DixPix Slip &amp; Round Robin</div>
+                    <div class="mono" style="font-size:11px; color:var(--text-2);" id="slip-mode-sub">STANDARD PARLAY</div>
+                </div>
+                <button type="button" class="chip" onclick="window.toggleSlipDrawer(false)">Close</button>
+            </div>
+            <div class="drawer-body" id="slip-drawer-body"></div>
+            <div class="drawer-foot" id="slip-drawer-foot"></div>
+        </aside>
+
+        <!-- UNIFIED 13-MODULE GAME DOSSIER & PRE-KICK LEDGER RECEIPT DRAWER (UPGRADES #4 & #5) -->
+        <aside class="dossier-drawer" id="dossier-drawer" aria-label="13-Module Game Dossier">
+            <div class="drawer-head">
+                <div>
+                    <div style="font-weight:800; font-size:15px;" id="dossier-drawer-title">13-Module Game Dossier</div>
+                    <div class="mono" style="font-size:11px; color:var(--text-2);" id="dossier-drawer-sub">HOME-TEAM ATS COVER (P_AGG) FRAME</div>
+                </div>
+                <button type="button" class="chip" onclick="window.closeModuleDossier()">Close</button>
+            </div>
+            <div class="drawer-body" id="dossier-drawer-body"></div>
+            <div class="drawer-foot" id="dossier-drawer-foot"></div>
+        </aside>
+
+        <!-- SLIM LIVE WIRE TICKER DOCK -->
+        <div class="live-wire-bar" id="dixpix-live-wire-bar">
+            <div class="live-wire-tag">
+                <span class="live-pulse-dot"></span>
+                LIVE WIRE
+            </div>
+            <div class="live-wire-viewport">
+                <div class="live-wire-track" id="dixpix-live-wire-track">Syncing live ESPN &amp; DixPix feed...</div>
+            </div>
         </div>
-        <div class="chip-group">
-          <button type="button" class="chip active-gold" onclick="window.setFaqSubTab('badges')">Badges &amp; Monikers &rarr;</button>
-          <button type="button" class="chip" onclick="window.setAppView('picks')">← Back to Picks</button>
-        </div>
-      </div>
 
-      <div class="faq-subtabs-bar" role="tablist" aria-label="FAGquestions Sections">
-        <button type="button" class="faq-subtab active" id="faq-subtab-questions" role="tab" aria-selected="true" onclick="window.setFaqSubTab('questions')">
-          <span>FAGquestions Handbook</span>
-          <span class="faq-subtab-count" id="faq-q-count">9</span>
-        </button>
-        <button type="button" class="faq-subtab" id="faq-subtab-badges" role="tab" aria-selected="false" onclick="window.setFaqSubTab('badges')">
-          <span>Badges &amp; Monikers</span>
-          <span class="faq-subtab-count is-accent" id="faq-badge-count">22</span>
-        </button>
-      </div>
+        <!-- NATIVE MOBILE BOTTOM NAVIGATION BAR -->
+        <nav class="mobile-tabbar" aria-label="Mobile Navigation">
+            <button type="button" class="mob-tab active" data-view="picks" onclick="window.setAppView('picks')">Picks</button>
+            <button type="button" class="mob-tab" data-view="fivepack" id="mob-fivepack-btn" onclick="window.setAppView('fivepack')">6-Pack</button>
+            <button type="button" class="mob-tab" data-view="weather" onclick="window.setAppView('weather')"><span id="mob-weather-lbl">Weather</span></button>
+            <button type="button" class="mob-tab" data-view="ledger" onclick="window.setAppView('ledger')">Ledger</button>
+            <button type="button" class="mob-tab" onclick="window.toggleSlipDrawer(true)">Slip (<span id="mob-slip-n">0</span>)</button>
+        </nav>
 
-      <div id="faq-panel-questions">
-        <div class="faq-list" id="faq-accordion-list"></div>
-      </div>
+        <!-- Global Interactive "Why This Call?" Hover & Tap Popover -->
+        <div id="dixpix-popover" class="dp-popover" role="tooltip" aria-hidden="true"></div>
+        <!-- Interactive Click-on-Badge Popup (Picks Page -> "What are Badges?") -->
+        <div id="dp-badge-click-popup" class="dp-badge-click-popup" role="dialog" aria-label="Badge Explanation" aria-hidden="true"></div>
 
-      <div id="faq-panel-badges" style="display:none;">
-        <div id="faq-badges-glossary"></div>
-      </div>
+        <!-- Live Engine, Controller, Tooltips & ROI Time Machine Scripts -->
+        <script src="./js/math_engine.js?v=3382"></script>
+        <script src="./js/app_controller.js?v=2744"></script>
+        <script src="./js/badge_tooltips.js?v=42"></script>
+        <script src="./js/roi_time_machine.js?v=3"></script>
 
-      <div class="faq-thanks-card">
-        <div>
-          <div class="mono" style="font-size:10.5px; font-weight:800; color:var(--gold); letter-spacing:0.06em; margin-bottom:4px;">
-            SPECIAL SHOUTOUT
-          </div>
-          <div style="font-size:14px; font-weight:700; color:var(--text-1);">
-            We'd like to thank our Frequent Anonymous Gamblers to help make this platform possible!
-          </div>
-        </div>
-        <span class="badge b-cyan">COMMUNITY BUILT</span>
-      </div>
-    </section>
+        <!-- Self-Contained Odds Refresh Schedule & Live Last-Sync Controller (America/New_York DST-Aware) -->
+        <script>
+            (function () {
+                // Mirrors live America/New_York schedule 1:1 (EST/EDT auto-tracked)
+                const FOOTBALL_CRONS_ET = [
+                    { hours: [11, 19], m: 2, days: [1, 2, 3, 4, 5], months: null, label: "Mon–Fri Consensus Odds Lock" },
+                    { hours: [9], m: 2, days: [4], months: null, label: "Thu 9:02 AM 6-Pack Lock" },
+                    { hours: [11, 14, 17, 20], m: 2, days: [6], months: null, label: "Sat NCAA Consensus Lock" },
+                    { hours: [8, 12, 15, 19], m: 2, days: [0], months: null, label: "Sun NFL Consensus Lock" },
+                    { hours: [3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], m: 32, days: null, months: [9, 10, 11, 12, 1, 2], label: "Hourly Live Odds & ML Pulse" }
+                ];
+                const HOOPS_CRONS_ET = [
+                    { hours: [8, 11, 17, 20], m: 45, days: null, months: [11, 12, 1, 2, 3, 4], label: "Tip-Off Consensus Lock" },
+                    { hours: [1, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], m: 15, days: null, months: [11, 12, 1, 2, 3, 4], label: "Hourly Live Odds & ML Pulse" }
+                ];
+                const syncCache = { football: null, ncaab: null };
 
-    <!-- SUBTLE GLOBAL FOOTER -->
-    <footer class="app-footer">
-      <span>We'd like to thank our Frequent Anonymous Gamblers to help make this platform possible!</span>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="chip" style="padding:3px 10px; font-size:11px;" onclick="window.toggleScraperSchedule(true)">Odds Schedule</button>
-        <button type="button" class="chip" style="padding:3px 10px; font-size:11px;" onclick="window.setAppView('faq')">FAGquestions</button>
-        <span class="mono" style="font-size:10.5px;">For informational &amp; entertainment purposes only · Not a sportsbook · 21+</span>
-      </div>
-    </footer>
+                const DOW_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                const NY_FMT = (typeof Intl !== "undefined" && Intl.DateTimeFormat)
+                    ? new Intl.DateTimeFormat("en-US", {
+                        timeZone: "America/New_York",
+                        year: "numeric", month: "2-digit", day: "2-digit",
+                        weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+                    })
+                    : null;
 
-  </main>
+                function getNyParts(dt) {
+                    if (!NY_FMT) {
+                        const est = new Date(dt.getTime() - 5 * 3600000);
+                        return {
+                            y: est.getUTCFullYear(), mo: est.getUTCMonth() + 1, d: est.getUTCDate(),
+                            dow: est.getUTCDay(), h: est.getUTCHours(), mi: est.getUTCMinutes()
+                        };
+                    }
+                    const out = {};
+                    const parts = NY_FMT.formatToParts(dt);
+                    for (let i = 0; i < parts.length; i++) out[parts[i].type] = parts[i].value;
+                    return {
+                        y: Number(out.year), mo: Number(out.month), d: Number(out.day),
+                        dow: DOW_MAP[out.weekday] !== undefined ? DOW_MAP[out.weekday] : 0,
+                        h: Number(out.hour) % 24, mi: Number(out.minute)
+                    };
+                }
 
-  <!-- CROSS-PLATFORM SLIDE-OVER SLIP & ROUND ROBIN DRAWER -->
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="window.closeAllOverlays()"></div>
-  <aside class="slip-drawer" id="slip-drawer" aria-label="Bet Slip and Round Robin Calculator">
-    <div class="drawer-head">
-      <div>
-        <div style="font-weight:800; font-size:15px;">DixPix Slip &amp; Round Robin</div>
-        <div class="mono" style="font-size:11px; color:var(--text-2);" id="slip-mode-sub">STANDARD PARLAY</div>
-      </div>
-      <button type="button" class="chip" onclick="window.toggleSlipDrawer(false)">Close</button>
-    </div>
-    <div class="drawer-body" id="slip-drawer-body"></div>
-    <div class="drawer-foot" id="slip-drawer-foot"></div>
-  </aside>
+                function nyWallClockToUtcMs(y, mo, d, h, mi) {
+                    let guess = Date.UTC(y, mo - 1, d, h + 5, mi, 0);
+                    for (let iter = 0; iter < 2; iter++) {
+                        const p = getNyParts(new Date(guess));
+                        const diff = Date.UTC(y, mo - 1, d, h, mi, 0) - Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, 0);
+                        if (diff === 0) break;
+                        guess += diff;
+                    }
+                    return guess;
+                }
 
-  <!-- UNIFIED 13-MODULE GAME DOSSIER & PRE-KICK LEDGER RECEIPT DRAWER (UPGRADES #4 & #5) -->
-  <aside class="dossier-drawer" id="dossier-drawer" aria-label="13-Module Game Dossier">
-    <div class="drawer-head">
-      <div>
-        <div style="font-weight:800; font-size:15px;" id="dossier-drawer-title">13-Module Game Dossier</div>
-        <div class="mono" style="font-size:11px; color:var(--text-2);" id="dossier-drawer-sub">HOME-TEAM ATS COVER (P_AGG) FRAME</div>
-      </div>
-      <button type="button" class="chip" onclick="window.closeModuleDossier()">Close</button>
-    </div>
-    <div class="drawer-body" id="dossier-drawer-body"></div>
-    <div class="drawer-foot" id="dossier-drawer-foot"></div>
-  </aside>
+                function getActiveSportSafe() {
+                    return (typeof AppState !== "undefined" && AppState.activeSport === "ncaab") ? "ncaab" : "football";
+                }
 
-  <!-- SLIM LIVE WIRE TICKER DOCK -->
-  <div class="live-wire-bar" id="dixpix-live-wire-bar">
-    <div class="live-wire-tag">
-      <span class="live-pulse-dot"></span>
-      LIVE WIRE
-    </div>
-    <div class="live-wire-viewport">
-      <div class="live-wire-track" id="dixpix-live-wire-track">Syncing live ESPN &amp; DixPix feed...</div>
-    </div>
-  </div>
+                function computeNextRunUtc(sport, refNowMs) {
+                    const rules = (sport === "ncaab") ? HOOPS_CRONS_ET : FOOTBALL_CRONS_ET;
+                    const nowMs = (typeof refNowMs === "number") ? refNowMs : Date.now();
+                    const nyStart = getNyParts(new Date(nowMs));
+                    let bestMs = Infinity;
+                    let bestLabel = "";
+                    for (let dayOff = 0; dayOff <= 7; dayOff++) {
+                        const cal = new Date(Date.UTC(nyStart.y, nyStart.mo - 1, nyStart.d + dayOff, 12, 0, 0));
+                        const cy = cal.getUTCFullYear();
+                        const cmo = cal.getUTCMonth() + 1;
+                        const cd = cal.getUTCDate();
+                        const cdow = cal.getUTCDay();
+                        for (let i = 0; i < rules.length; i++) {
+                            const r = rules[i];
+                            if (r.months && !r.months.includes(cmo)) continue;
+                            if (r.days && !r.days.includes(cdow)) continue;
+                            for (let j = 0; j < r.hours.length; j++) {
+                                const candMs = nyWallClockToUtcMs(cy, cmo, cd, r.hours[j], r.m);
+                                if (candMs > nowMs + 15000 && candMs < bestMs) {
+                                    bestMs = candMs;
+                                    bestLabel = r.label;
+                                }
+                            }
+                        }
+                    }
+                    return { ms: bestMs, label: bestLabel };
+                }
 
-  <!-- NATIVE MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="mobile-tabbar" aria-label="Mobile Navigation">
-    <button type="button" class="mob-tab active" data-view="picks" onclick="window.setAppView('picks')">Picks</button>
-    <button type="button" class="mob-tab" data-view="fivepack" id="mob-fivepack-btn" onclick="window.setAppView('fivepack')">6-Pack</button>
-    <button type="button" class="mob-tab" data-view="weather" onclick="window.setAppView('weather')"><span id="mob-weather-lbl">Weather</span></button>
-    <button type="button" class="mob-tab" data-view="ledger" onclick="window.setAppView('ledger')">Ledger</button>
-    <button type="button" class="mob-tab" onclick="window.toggleSlipDrawer(true)">Slip (<span id="mob-slip-n">0</span>)</button>
-  </nav>
+                function fmtTimeLocal(isoOrMs) {
+                    if (!isoOrMs) return "--";
+                    const dt = (typeof isoOrMs === "number") ? new Date(isoOrMs) : new Date(isoOrMs);
+                    if (isNaN(dt.getTime())) return "--";
+                    return dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+                }
 
-  <!-- Global Interactive "Why This Call?" Hover & Tap Popover -->
-  <div id="dixpix-popover" class="dp-popover" role="tooltip" aria-hidden="true"></div>
-  <!-- Interactive Click-on-Badge Popup (Picks Page -> "What are Badges?") -->
-  <div id="dp-badge-click-popup" class="dp-badge-click-popup" role="dialog" aria-label="Badge Explanation" aria-hidden="true"></div>
+                function fmtLastSyncShort(isoStr) {
+                    if (!isoStr) return "Waiting...";
+                    const dt = new Date(isoStr);
+                    if (isNaN(dt.getTime())) return String(isoStr);
+                    const diffMin = Math.max(0, Math.round((Date.now() - dt.getTime()) / 60000));
+                    const ago = diffMin < 60 ? (diffMin + "m ago") : (Math.floor(diffMin / 60) + "h " + (diffMin % 60) + "m ago");
+                    return fmtTimeLocal(dt.getTime()) + " (" + ago + ")";
+                }
 
-  <!-- Live Engine, Controller, Tooltips & ROI Time Machine Scripts -->
-  <script src="./js/math_engine.js?v=3382"></script>
-  <script src="./js/app_controller.js?v=2744"></script>
-  <script src="./js/badge_tooltips.js?v=42"></script>
-  <script src="./js/roi_time_machine.js?v=3"></script>
+                function fmtCountdown(targetMs, sport) {
+                    if (!isFinite(targetMs)) return (sport === "ncaab") ? "Off-Season (Nov–Apr)" : "--";
+                    const diffMin = Math.max(1, Math.round((targetMs - Date.now()) / 60000));
+                    const h = Math.floor(diffMin / 60);
+                    const m = diffMin % 60;
+                    const dur = h > 0 ? (h + "h " + m + "m") : (m + "m");
+                    return fmtTimeLocal(targetMs) + " (in " + dur + ")";
+                }
 
-  <!-- Self-Contained Odds Refresh Schedule & Live Last-Sync Controller (America/New_York DST-Aware) -->
-  <script>
-    (function () {
-      // Mirrors live America/New_York schedule 1:1 (EST/EDT auto-tracked)
-      const FOOTBALL_CRONS_ET = [
-        { hours: [11, 19],          m: 2,  days: [1, 2, 3, 4, 5], months: null,                   label: "Mon–Fri Consensus Odds Lock" },
-        { hours: [9],               m: 2,  days: [4],             months: null,                   label: "Thu 9:02 AM 6-Pack Lock" },
-        { hours: [11, 14, 17, 20],  m: 2,  days: [6],             months: null,                   label: "Sat NCAA Consensus Lock" },
-        { hours: [8, 12, 15, 19],   m: 2,  days: [0],             months: null,                   label: "Sun NFL Consensus Lock" },
-        { hours: [3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], m: 32, days: null, months: [9, 10, 11, 12, 1, 2], label: "Hourly Live Odds & ML Pulse" }
-      ];
-      const HOOPS_CRONS_ET = [
-        { hours: [8, 11, 17, 20],   m: 45, days: null, months: [11, 12, 1, 2, 3, 4], label: "Tip-Off Consensus Lock" },
-        { hours: [1, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], m: 15, days: null, months: [11, 12, 1, 2, 3, 4], label: "Hourly Live Odds & ML Pulse" }
-      ];
-      const syncCache = { football: null, ncaab: null };
+                function syncPackLabels(sport) {
+                    const isCbb = (sport === "ncaab");
+                    const navBtn = document.getElementById("nav-fivepack-btn");
+                    const mobBtn = document.getElementById("mob-fivepack-btn");
+                    const mainTab = document.getElementById("fp-tab-main");
+                    const loadBtn = document.getElementById("fp-load-all-btn");
+                    if (navBtn) navBtn.textContent = "6-Pack & Porky's";
+                    if (mobBtn) mobBtn.textContent = "6-Pack";
+                    if (mainTab) mainTab.textContent = isCbb ? "Hoops 6-Pack" : "Flagship 6-Pack";
+                    if (loadBtn) loadBtn.textContent = "+ Load Full 6-Pack";
+                }
 
-      const DOW_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-      const NY_FMT = (typeof Intl !== "undefined" && Intl.DateTimeFormat)
-        ? new Intl.DateTimeFormat("en-US", {
-            timeZone: "America/New_York",
-            year: "numeric", month: "2-digit", day: "2-digit",
-            weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-          })
-        : null;
+                function renderScheduleBar() {
+                    const sport = getActiveSportSafe();
+                    const isCbb = (sport === "ncaab");
+                    syncPackLabels(sport);
 
-      function getNyParts(dt) {
-        if (!NY_FMT) {
-          const est = new Date(dt.getTime() - 5 * 3600000);
-          return {
-            y: est.getUTCFullYear(), mo: est.getUTCMonth() + 1, d: est.getUTCDate(),
-            dow: est.getUTCDay(), h: est.getUTCHours(), mi: est.getUTCMinutes()
-          };
-        }
-        const out = {};
-        const parts = NY_FMT.formatToParts(dt);
-        for (let i = 0; i < parts.length; i++) out[parts[i].type] = parts[i].value;
-        return {
-          y: Number(out.year), mo: Number(out.month), d: Number(out.day),
-          dow: DOW_MAP[out.weekday] !== undefined ? DOW_MAP[out.weekday] : 0,
-          h: Number(out.hour) % 24, mi: Number(out.minute)
-        };
-      }
+                    const sumEl = document.getElementById("sched-inline-summary");
+                    if (sumEl) {
+                        sumEl.textContent = isCbb
+                            ? "Men's CBB: Hourly Live Odds (:15, 9:15a–11:15p + 1:15a) | Tip-Off Locks: 8:45a, 11:45a, 5:45p & 8:45p ET"
+                            : "Football: Hourly Live Odds (:32, 8:32a–11:32p + 3:32a) | Consensus Locks (:02) & 30m METAR Weather ET";
+                    }
 
-      function nyWallClockToUtcMs(y, mo, d, h, mi) {
-        let guess = Date.UTC(y, mo - 1, d, h + 5, mi, 0);
-        for (let iter = 0; iter < 2; iter++) {
-          const p = getNyParts(new Date(guess));
-          const diff = Date.UTC(y, mo - 1, d, h, mi, 0) - Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, 0);
-          if (diff === 0) break;
-          guess += diff;
-        }
-        return guess;
-      }
+                    const fbCard = document.getElementById("sched-card-football");
+                    const cbbCard = document.getElementById("sched-card-ncaab");
+                    if (fbCard) fbCard.classList.toggle("active-sport-card", !isCbb);
+                    if (cbbCard) cbbCard.classList.toggle("active-sport-card", isCbb);
 
-      function getActiveSportSafe() {
-        return (typeof AppState !== "undefined" && AppState.activeSport === "ncaab") ? "ncaab" : "football";
-      }
+                    const fbTs = (typeof AppState !== "undefined" && AppState.rawPayload && AppState.rawPayload.slate_info && AppState.rawPayload.slate_info.last_updated) || syncCache.football;
+                    const cbbTs = (typeof HoopsState !== "undefined" && HoopsState.rawPayload && HoopsState.rawPayload.slate_info && HoopsState.rawPayload.slate_info.last_updated) || syncCache.ncaab;
 
-      function computeNextRunUtc(sport, refNowMs) {
-        const rules = (sport === "ncaab") ? HOOPS_CRONS_ET : FOOTBALL_CRONS_ET;
-        const nowMs = (typeof refNowMs === "number") ? refNowMs : Date.now();
-        const nyStart = getNyParts(new Date(nowMs));
-        let bestMs = Infinity;
-        let bestLabel = "";
-        for (let dayOff = 0; dayOff <= 7; dayOff++) {
-          const cal = new Date(Date.UTC(nyStart.y, nyStart.mo - 1, nyStart.d + dayOff, 12, 0, 0));
-          const cy = cal.getUTCFullYear();
-          const cmo = cal.getUTCMonth() + 1;
-          const cd = cal.getUTCDate();
-          const cdow = cal.getUTCDay();
-          for (let i = 0; i < rules.length; i++) {
-            const r = rules[i];
-            if (r.months && !r.months.includes(cmo)) continue;
-            if (r.days && !r.days.includes(cdow)) continue;
-            for (let j = 0; j < r.hours.length; j++) {
-              const candMs = nyWallClockToUtcMs(cy, cmo, cd, r.hours[j], r.m);
-              if (candMs > nowMs + 15000 && candMs < bestMs) {
-                bestMs = candMs;
-                bestLabel = r.label;
-              }
-            }
-          }
-        }
-        return { ms: bestMs, label: bestLabel };
-      }
+                    const fbBadge = document.getElementById("sched-fb-updated");
+                    const cbbBadge = document.getElementById("sched-cbb-updated");
+                    if (fbBadge) fbBadge.textContent = fbTs ? ("Synced " + fmtTimeLocal(fbTs)) : "data.json";
+                    if (cbbBadge) cbbBadge.textContent = cbbTs ? ("Synced " + fmtTimeLocal(cbbTs)) : "hoops_data.json";
 
-      function fmtTimeLocal(isoOrMs) {
-        if (!isoOrMs) return "--";
-        const dt = (typeof isoOrMs === "number") ? new Date(isoOrMs) : new Date(isoOrMs);
-        if (isNaN(dt.getTime())) return "--";
-        return dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-      }
+                    const lastEl = document.getElementById("sched-last-sync");
+                    if (lastEl) lastEl.textContent = fmtLastSyncShort(isCbb ? cbbTs : fbTs);
 
-      function fmtLastSyncShort(isoStr) {
-        if (!isoStr) return "Waiting...";
-        const dt = new Date(isoStr);
-        if (isNaN(dt.getTime())) return String(isoStr);
-        const diffMin = Math.max(0, Math.round((Date.now() - dt.getTime()) / 60000));
-        const ago = diffMin < 60 ? (diffMin + "m ago") : (Math.floor(diffMin / 60) + "h " + (diffMin % 60) + "m ago");
-        return fmtTimeLocal(dt.getTime()) + " (" + ago + ")";
-      }
+                    const nextEl = document.getElementById("sched-next-run");
+                    if (nextEl) {
+                        const nxt = computeNextRunUtc(sport);
+                        nextEl.textContent = fmtCountdown(nxt.ms, sport);
+                        nextEl.title = nxt.label;
+                    }
+                }
 
-      function fmtCountdown(targetMs, sport) {
-        if (!isFinite(targetMs)) return (sport === "ncaab") ? "Off-Season (Nov–Apr)" : "--";
-        const diffMin = Math.max(1, Math.round((targetMs - Date.now()) / 60000));
-        const h = Math.floor(diffMin / 60);
-        const m = diffMin % 60;
-        const dur = h > 0 ? (h + "h " + m + "m") : (m + "m");
-        return fmtTimeLocal(targetMs) + " (in " + dur + ")";
-      }
+                async function pullFeedTimestamps() {
+                    try {
+                        const t = Date.now();
+                        const [fb, cbb] = await Promise.all([
+                            fetch("./data.json?t=" + t, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+                            fetch("./hoops_data.json?t=" + t, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+                        ]);
+                        if (fb && fb.slate_info && fb.slate_info.last_updated) syncCache.football = fb.slate_info.last_updated;
+                        if (cbb && cbb.slate_info && cbb.slate_info.last_updated) syncCache.ncaab = cbb.slate_info.last_updated;
+                    } catch (e) { }
+                    renderScheduleBar();
+                }
 
-      function syncPackLabels(sport) {
-        const isCbb = (sport === "ncaab");
-        const navBtn = document.getElementById("nav-fivepack-btn");
-        const mobBtn = document.getElementById("mob-fivepack-btn");
-        const mainTab = document.getElementById("fp-tab-main");
-        const loadBtn = document.getElementById("fp-load-all-btn");
-        if (navBtn) navBtn.textContent = "6-Pack & Porky's";
-        if (mobBtn) mobBtn.textContent = "6-Pack";
-        if (mainTab) mainTab.textContent = isCbb ? "Hoops 6-Pack" : "Flagship 6-Pack";
-        if (loadBtn) loadBtn.textContent = "+ Load Full 6-Pack";
-      }
+                window.toggleScraperSchedule = function (forceOpen) {
+                    const panel = document.getElementById("scraper-schedule-panel");
+                    const btn = document.getElementById("sched-toggle-btn");
+                    if (!panel) return;
+                    const nextOpen = (forceOpen === true) ? true : !panel.classList.contains("open");
+                    panel.classList.toggle("open", nextOpen);
+                    if (btn) {
+                        btn.classList.toggle("active", nextOpen);
+                        btn.textContent = nextOpen ? "Hide Schedule" : "Full Schedule";
+                    }
+                    if (forceOpen === true) {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                    renderScheduleBar();
+                };
 
-      function renderScheduleBar() {
-        const sport = getActiveSportSafe();
-        const isCbb = (sport === "ncaab");
-        syncPackLabels(sport);
+                // Wrap setActiveSport so switching Football <-> Men's CBB updates schedule strip & pack labels instantly
+                const origSetActiveSport = window.setActiveSport;
+                if (typeof origSetActiveSport === "function") {
+                    window.setActiveSport = function (sport) {
+                        origSetActiveSport(sport);
+                        renderScheduleBar();
+                    };
+                }
 
-        const sumEl = document.getElementById("sched-inline-summary");
-        if (sumEl) {
-          sumEl.textContent = isCbb
-            ? "Men's CBB: Hourly Live Odds (:15, 9:15a–11:15p + 1:15a) | Tip-Off Locks: 8:45a, 11:45a, 5:45p & 8:45p ET"
-            : "Football: Hourly Live Odds (:32, 8:32a–11:32p + 3:32a) | Consensus Locks (:02) & 30m METAR Weather ET";
-        }
-
-        const fbCard = document.getElementById("sched-card-football");
-        const cbbCard = document.getElementById("sched-card-ncaab");
-        if (fbCard) fbCard.classList.toggle("active-sport-card", !isCbb);
-        if (cbbCard) cbbCard.classList.toggle("active-sport-card", isCbb);
-
-        const fbTs = (typeof AppState !== "undefined" && AppState.rawPayload && AppState.rawPayload.slate_info && AppState.rawPayload.slate_info.last_updated) || syncCache.football;
-        const cbbTs = (typeof HoopsState !== "undefined" && HoopsState.rawPayload && HoopsState.rawPayload.slate_info && HoopsState.rawPayload.slate_info.last_updated) || syncCache.ncaab;
-
-        const fbBadge = document.getElementById("sched-fb-updated");
-        const cbbBadge = document.getElementById("sched-cbb-updated");
-        if (fbBadge) fbBadge.textContent = fbTs ? ("Synced " + fmtTimeLocal(fbTs)) : "data.json";
-        if (cbbBadge) cbbBadge.textContent = cbbTs ? ("Synced " + fmtTimeLocal(cbbTs)) : "hoops_data.json";
-
-        const lastEl = document.getElementById("sched-last-sync");
-        if (lastEl) lastEl.textContent = fmtLastSyncShort(isCbb ? cbbTs : fbTs);
-
-        const nextEl = document.getElementById("sched-next-run");
-        if (nextEl) {
-          const nxt = computeNextRunUtc(sport);
-          nextEl.textContent = fmtCountdown(nxt.ms, sport);
-          nextEl.title = nxt.label;
-        }
-      }
-
-      async function pullFeedTimestamps() {
-        try {
-          const t = Date.now();
-          const [fb, cbb] = await Promise.all([
-            fetch("./data.json?t=" + t, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-            fetch("./hoops_data.json?t=" + t, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
-          ]);
-          if (fb && fb.slate_info && fb.slate_info.last_updated) syncCache.football = fb.slate_info.last_updated;
-          if (cbb && cbb.slate_info && cbb.slate_info.last_updated) syncCache.ncaab = cbb.slate_info.last_updated;
-        } catch (e) {}
-        renderScheduleBar();
-      }
-
-      window.toggleScraperSchedule = function (forceOpen) {
-        const panel = document.getElementById("scraper-schedule-panel");
-        const btn = document.getElementById("sched-toggle-btn");
-        if (!panel) return;
-        const nextOpen = (forceOpen === true) ? true : !panel.classList.contains("open");
-        panel.classList.toggle("open", nextOpen);
-        if (btn) {
-          btn.classList.toggle("active", nextOpen);
-          btn.textContent = nextOpen ? "Hide Schedule" : "Full Schedule";
-        }
-        if (forceOpen === true) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        renderScheduleBar();
-      };
-
-      // Wrap setActiveSport so switching Football <-> Men's CBB updates schedule strip & pack labels instantly
-      const origSetActiveSport = window.setActiveSport;
-      if (typeof origSetActiveSport === "function") {
-        window.setActiveSport = function (sport) {
-          origSetActiveSport(sport);
-          renderScheduleBar();
-        };
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        pullFeedTimestamps();
-        setInterval(renderScheduleBar, 30000);
-        setInterval(pullFeedTimestamps, 120000);
-      });
-    })();
-  </script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    pullFeedTimestamps();
+                    setInterval(renderScheduleBar, 30000);
+                    setInterval(pullFeedTimestamps, 120000);
+                });
+            })();
+        </script>
 </body>
 </html>
