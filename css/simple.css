@@ -74,7 +74,7 @@ body {
   font-size: 1.15rem;
   line-height: 1.1;
   display: grid;
-  grid-template-columns: none;
+  grid-template-columns: 1 / 1;
   margin: 0;
 }
     body > * {
