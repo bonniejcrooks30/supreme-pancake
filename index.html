@@ -108,26 +108,29 @@
     /* =======================================================
        SLIM SINGLE-ROW APP TOP BAR (54px — ZERO BLOAT)
     ======================================================= */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 400;
-      background: rgba(10, 11, 14, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-      .headerbar {
-          position: sticky;
+   .headerbar {
+          max-width: 1440px;
           top: 0;
           z-index: 400;
           background: rgba(10, 11, 14, 0.92);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border-bottom: 1px solid var(--border);
-          height: 40px;
-      }
+          height: 70px;
+    }
+
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: rgba(10, 11, 14, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+      
 
     .topbar-inner {
       max-width: 1440px;
