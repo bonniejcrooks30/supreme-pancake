@@ -121,12 +121,18 @@
       .headerbar {
           position: sticky;
           top: 0;
+          margin: 0 auto;
           z-index: 400;
           background: rgba(10, 11, 14, 0.92);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border-bottom: 1px solid var(--border);
           height: 40px;
+          padding: 0 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
       }
 
     .topbar-inner {
@@ -153,8 +159,8 @@
     }
 
     .brand-mark {
-      width: 35px;
-      height: 35px;
+      width: 45px;
+      height: 45px;
       border-radius: 7px;
       background: var(--text-1);
       color: var(--bg-app);
@@ -2048,7 +2054,7 @@
         <div class="brand-cluster">
             <div class="brand" onclick="window.setAppView('picks')">
                 <span class="brand-mark">D</span>
-                <span>DixPix</span>
+                <span style="font-size:11px; font-weight:800;>DixPix</span>
                 <span>Forecast the game. Evaluate the price. Understand the decision. </span>
             </div>
         </div>
